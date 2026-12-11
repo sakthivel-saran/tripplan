@@ -42,7 +42,7 @@ client = MultiServerMCPClient(
             "transport": "stdio",
             "command": "python",
             "args": [
-                os.path.join(os.path.dirname(__file__), "custom_weather_mcp_server.py")
+                os.path.join(os.path.dirname(__file__), "weather_mcp_server.py")
             ],
             "env": {
                 "OPENWEATHER_API_KEY": OPENWEATHER_API_KEY

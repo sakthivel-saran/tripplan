@@ -42,10 +42,11 @@ Travel search results and generated plans are informational. Verify schedules, p
 ```text
 .
 ├── app.py                     # FastAPI app, web page, and API endpoints
-├── backend.py                 # LangGraph state, agents, routing, and persistence
-├── mcp_client.py              # LLM setup and external/local MCP tool clients
-├── custom_weather_mcp_server.py # OpenWeather MCP tool server
-├── utils/                     # MCP transport/session compatibility helpers
+├── backend/
+│   ├── __init__.py            # Backend package exports
+│   ├── agent.py               # LangGraph state, agents, routing, and persistence
+│   ├── mcp_client.py          # LLM setup and external/local MCP tool clients
+│   └── weather_mcp_server.py  # OpenWeather MCP tool server
 ├── templates/index.html       # Planner page
 ├── static/                    # Frontend CSS, JavaScript, and images
 ├── requirements.txt           # Python dependencies
@@ -102,7 +103,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Install Node.js and `uv` separately, and make sure the `node` and `uvx` commands resolve in the same environment that runs the app. `mcp_client.py` starts the AviationStack server with `uvx aviationstack-mcp` and starts the weather server with the current Python interpreter.
+Install Node.js and `uv` separately, and make sure the `node` and `uvx` commands resolve in the same environment that runs the app. `backend/mcp_client.py` starts the AviationStack server with `uvx aviationstack-mcp` and starts the weather server with the current Python interpreter.
 
 ### 3. Configure services
 
