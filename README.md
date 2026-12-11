@@ -12,7 +12,6 @@ The application combines a FastAPI web app, a browser interface, LLM-based plann
 - **Hotel and web research:** searches the web using Tavily MCP.
 - **Weather information:** retrieves current weather and forecast data with a local OpenWeather MCP server.
 - **Budget analysis and itinerary planning:** creates an integrated, budget-aware draft.
-- **Human review:** pause the workflow to approve the draft or provide revision feedback.
 - **Human review:** in-memory LangGraph checkpoints let the user approve a draft or request revisions within the current app process.
 - **Web interface:** submit prompts, see the agents selected, review results, copy the plan, or download it as a PDF.
 - **HTTP API and health endpoint:** use the planner from the included UI or another client.
@@ -30,7 +29,7 @@ Travel search results and generated plans are informational. Verify schedules, p
 
 ## Technology
 
-- Python 3.11 (the supplied Docker image uses Python 3.11)
+- Python 3.11 or newer (the supplied Docker image uses Python 3.11)
 - FastAPI, Uvicorn, and Jinja2
 - LangGraph, LangChain, and Groq
 - LangGraph in-memory checkpointer
@@ -158,7 +157,7 @@ curl -X POST http://localhost:8000/api/travel \
   -d '{"message":"Plan a 5-day trip to Tokyo from Delhi for two people under $2500."}'
 ```
 
-The JSON response includes `success`, `thread_id`, the agent/workflow results, and approval fields such as `requires_approval` and `approval_request`. Keep the returned thread ID for the review request. In-memory workflow state is lost when the app restarts.
+The JSON response includes `success`, `thread_id`, `answer`, agent and budget results, selected agents, supervisor and guardrail details, and approval fields such as `requires_approval` and `approval_request`. Keep the returned thread ID for the review request. In-memory workflow state is lost when the app restarts.
 
 ### `POST /api/travel/approve`
 

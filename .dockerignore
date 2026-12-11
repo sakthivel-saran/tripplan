@@ -1,7 +1,30 @@
-# Environments
+# Git metadata
+.git
+.github
+
+# Local environments
 .venv
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+.env
+.env.*
+
+# Python and package caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+
+# Runtime logs
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
