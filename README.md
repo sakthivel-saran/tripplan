@@ -48,7 +48,6 @@ Travel search results and generated plans are informational. Verify schedules, p
 ├── utils/                     # MCP transport/session compatibility helpers
 ├── templates/index.html       # Planner page
 ├── static/                    # Frontend CSS, JavaScript, and images
-├── assets/                    # Additional static assets
 ├── requirements.txt           # Python dependencies
 ├── dockerfile                 # Container build and Uvicorn command
 └── .dockerignore
